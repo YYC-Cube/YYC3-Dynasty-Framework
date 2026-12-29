@@ -22,15 +22,16 @@ concurrency:
 
 jobs:
   build:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: edict/frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 20
           cache: 'npm'
@@ -60,6 +61,7 @@ jobs:
           path: _site
 
   deploy:
+    if: github.server_url == 'https://github.com'  # Pages/浏览器/镜像系 action 只在 GitHub 侧
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
